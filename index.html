@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ai*mpact stories</title>
+<style>
+:root {
+    --az-dark: #003781;
+    --az-white: #FFFFFF;
+    --az-mid-gray: #414141;
+    --az-light-gray: #CFCFCF;
+    --az-dark-blue: #122B54;
+    --az-light-blue: #006192;
+    --az-turquoise: #007AB3;
+    --az-bg-soft: #F4F6FA;
+
+    --font-display: "Allianz Neo", "Manrope", "Segoe UI", sans-serif;
+    --font-body: "Allianz Neo Condensed", "DM Sans", "Segoe UI", sans-serif;
+
+    --section-pad-y: clamp(3rem, 8vw, 7rem);
+    --section-pad-x: clamp(1.25rem, 6vw, 6rem);
+    --max-w: 1180px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--az-white);
+    color: var(--az-mid-gray);
+    font-family: var(--font-body);
+    font-size: clamp(16px, 1.1vw, 18px);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3 { font-family: var(--font-display); color: var(--az-dark); margin: 0; line-height: 1.15; }
+
+/* === HEADER === */
+.site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: saturate(180%) blur(10px);
+    -webkit-backdrop-filter: saturate(180%) blur(10px);
+    border-bottom: 1px solid rgba(0, 55, 129, 0.08);
+}
+.site-header .inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0.9rem var(--section-pad-x);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem;
+}
+.site-header .brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--az-dark);
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+}
+.site-header .brand .star { color: var(--az-turquoise); }
+.site-header nav { display: flex; gap: clamp(1rem, 2.5vw, 2rem); font-size: 0.95rem; }
+.site-header nav a { color: var(--az-dark-blue); text-decoration: none; font-weight: 500; }
+.site-header nav a:hover { color: var(--az-turquoise); }
+
+/* === HERO === */
+.hero {
+    position: relative;
+    padding: calc(var(--section-pad-y) + 1rem) var(--section-pad-x) var(--section-pad-y);
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 15% 90%, rgba(0, 122, 179, 0.10) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 10%, rgba(0, 97, 146, 0.12) 0%, transparent 50%),
+        var(--az-white);
+}
+.hero .inner { max-width: var(--max-w); margin: 0 auto; position: relative; }
+
+.eyebrow {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--az-turquoise);
+    font-weight: 600;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid rgba(0, 122, 179, 0.35);
+    border-radius: 999px;
+    margin-bottom: 1.75rem;
+}
+
+.wordmark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3rem, 11vw, 8.5rem);
+    color: var(--az-dark);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.5rem;
+}
+.wordmark .star {
+    display: inline-block;
+    color: var(--az-turquoise);
+    transform-origin: center;
+    animation: starPulse 6s ease-in-out infinite;
+    font-weight: 400;
+    margin: 0 -0.04em;
+}
+@keyframes starPulse {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    50%      { transform: rotate(72deg) scale(1.08); }
+}
+
+.tagline {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--az-mid-gray);
+    font-size: clamp(1.15rem, 2.2vw, 1.75rem);
+    max-width: 640px;
+    margin: 0 0 2.5rem;
+    line-height: 1.35;
+}
+
+.cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+.btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.98rem;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+.btn.primary { background: var(--az-dark); color: var(--az-white); }
+.btn.primary:hover { background: var(--az-dark-blue); transform: translateY(-1px); }
+.btn.ghost { background: transparent; color: var(--az-dark); border-color: var(--az-light-gray); }
+.btn.ghost:hover { border-color: var(--az-dark); }
+.btn .arrow { transition: transform 0.2s ease; }
+.btn:hover .arrow { transform: translateX(3px); }
+
+/* === SECTIONS === */
+section { padding: var(--section-pad-y) var(--section-pad-x); }
+section .inner { max-width: var(--max-w); margin: 0 auto; }
+
+.section-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--az-turquoise);
+    font-weight: 600;
+    margin-bottom: 0.9rem;
+}
+.section-title {
+    font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    max-width: 720px;
+    margin-bottom: 1.2rem;
+    letter-spacing: -0.01em;
+}
+.section-lead {
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    max-width: 680px;
+    color: var(--az-mid-gray);
+}
+
+/* About */
+.about { background: var(--az-bg-soft); }
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+}
+.about-grid p { margin: 0 0 1rem; font-size: 1.05rem; }
+.about-grid p:last-child { margin-bottom: 0; }
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+.stat {
+    background: var(--az-white);
+    border-radius: 10px;
+    padding: 1.4rem 1.3rem;
+    border-left: 3px solid var(--az-turquoise);
+}
+.stat .k { font-family: var(--font-display); font-size: 1.9rem; color: var(--az-dark); font-weight: 700; line-height: 1; margin-bottom: 0.35rem; }
+.stat .v { font-size: 0.92rem; color: var(--az-mid-gray); }
+
+/* Pillars */
+.pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1rem, 2vw, 1.75rem);
+    margin-top: 2.5rem;
+}
+.pillar {
+    background: var(--az-white);
+    border: 1px solid rgba(0, 55, 129, 0.10);
+    border-radius: 12px;
+    padding: clamp(1.4rem, 2.2vw, 2rem);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+.pillar:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 55, 129, 0.08); border-color: rgba(0, 122, 179, 0.3); }
+.pillar .num {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    color: var(--az-turquoise);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+}
+.pillar h3 { font-size: 1.25rem; margin-bottom: 0.7rem; font-weight: 700; }
+.pillar p { font-size: 0.97rem; margin: 0; }
+
+/* CTA */
+.cta-section {
+    background: var(--az-dark);
+    color: var(--az-white);
+    position: relative;
+    overflow: hidden;
+}
+.cta-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 80%, rgba(0, 122, 179, 0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(0, 97, 146, 0.25) 0%, transparent 55%);
+    pointer-events: none;
+}
+.cta-section .inner { position: relative; text-align: center; }
+.cta-section h2 { color: var(--az-white); margin-bottom: 1rem; }
+.cta-section p { color: rgba(255,255,255,0.85); max-width: 580px; margin: 0 auto; font-size: 1.05rem; }
+.cta-section .btn.primary { background: var(--az-white); color: var(--az-dark); }
+.cta-section .btn.primary:hover { background: var(--az-light-gray); }
+.cta-section .btn.ghost { color: var(--az-white); border-color: rgba(255,255,255,0.4); }
+.cta-section .btn.ghost:hover { border-color: var(--az-white); }
+
+/* Footer */
+footer {
+    background: #fff;
+    border-top: 1px solid var(--az-light-gray);
+    padding: 2rem var(--section-pad-x);
+    font-size: 0.85rem;
+    color: var(--az-mid-gray);
+}
+footer .inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+footer .brand-small {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--az-dark);
+}
+footer .brand-small .star { color: var(--az-turquoise); }
+
+/* === RESPONSIVE === */
+@media (max-width: 820px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .site-header nav { display: none; }
+}
+@media (max-width: 500px) {
+    .about-stats { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wordmark .star { animation: none; }
+    * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="inner">
+        <div class="brand">ai<span class="star">*</span>mpact</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#what">What you'll find</a>
+            <a href="#contribute">Contribute</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="inner">
+        <span class="eyebrow">Stories from the field</span>
+        <h1 class="wordmark">ai<span class="star">*</span>mpact<br>stories</h1>
+        <p class="tagline">Real AI work, real outcomes — how colleagues are putting AI to use.</p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+    <div class="inner">
+        <div class="section-eyebrow">About</div>
+        <h2 class="section-title">A place where the work speaks for itself.</h2>
+        <div class="about-grid">
+            <div>
+                <p>ai<strong>*</strong>mpact stories collects first-hand accounts of AI being used in day-to-day work. Not roadmaps. Not vendor pitches. The stuff that actually shipped.</p>
+                <p>Each story comes from the team that built it: what problem they were trying to solve, what they tried, what worked, what didn't, and what changed once it was in production.</p>
+                <p>The goal is simple — make it easy for the next team to learn from the last one.</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat"><div class="k">First-hand</div><div class="v">Told by the team that built it</div></div>
+                <div class="stat"><div class="k">Honest</div><div class="v">Including what didn't work</div></div>
+                <div class="stat"><div class="k">Concrete</div><div class="v">Numbers, not narratives</div></div>
+                <div class="stat"><div class="k">Practical</div><div class="v">Reusable patterns and code</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHAT -->
+<section id="what">
+    <div class="inner">
+        <div class="section-eyebrow">What you'll find</div>
+        <h2 class="section-title">Three kinds of stories.</h2>
+        <p class="section-lead">Different problems need different framings. We group what we publish into three buckets so you can find what's useful to you.</p>
+        <div class="pillars-grid">
+            <div class="pillar">
+                <div class="num">01</div>
+                <h3>Shipped &amp; measured</h3>
+                <p>Solutions running in production with before/after numbers — processing time, accuracy, cost, adoption. The cases where you can point at the result.</p>
+            </div>
+            <div class="pillar">
+                <div class="num">02</div>
+                <h3>Patterns worth stealing</h3>
+                <p>Reusable approaches that worked across more than one use case — prompting techniques, evaluation setups, integration patterns. Borrow generously.</p>
+            </div>
+            <div class="pillar">
+                <div class="num">03</div>
+                <h3>Lessons from misses</h3>
+                <p>What didn't pan out, and why. Failed pilots, abandoned approaches, surprises in production. Often the most useful reading for the next team.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CLOSING -->
+<section id="contribute" class="cta-section">
+    <div class="inner">
+        <h2 class="section-title" style="margin-left:auto; margin-right:auto;">Stories, not slogans.</h2>
+        <p>If you've built or used AI in your work — whether it scaled or got pulled — your story belongs here. More on how to contribute coming soon.</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="inner">
+        <div class="brand-small">ai<span class="star">*</span>mpact stories</div>
+        <div>Classification: Internal</div>
+    </div>
+</footer>
+
+</body>
+</html>
